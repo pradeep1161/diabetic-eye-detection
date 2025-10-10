@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-drive-eye-detection
+    env: docker
+    plan: free
+    region: oregon
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: PORT
+        value: "8501"
+      - key: DATABASE_URL
+        value: sqlite:////app/instance/patients.db
+    disk:
+      name: ai-drive-sqlite
+      mountPath: /app/instance
+      sizeGB: 1
+
