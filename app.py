@@ -318,6 +318,9 @@ def generate_diagnosis_pdf(patient_data, fundus_result=None, oct_result=None, co
 # -------------------------
 # Flask routes
 # -------------------------
+@app.route('/health')
+def health():
+    return jsonify({"status": "ok"})
 @app.route('/assets/<path:filename>')
 def serve_asset(filename):
     return send_from_directory('assets', filename)
@@ -393,6 +396,9 @@ def logout():
 
 @app.route('/predict', methods=['POST'])
 def predict():
+    # Lazy-load models on first use to speed up startup/port binding
+    if not models.get('fundus') or not models.get('oct'):
+        load_all_models()
     # Collect patient info
     patient_name = request.form.get('patient_name', '')
     patient_age = request.form.get('patient_age', '')
@@ -575,5 +581,5 @@ def generate_pdf():
 
 if __name__ == '__main__':
     create_tables()
-    load_all_models()
-    app.run(host='0.0.0.0', port=int(os.getenv("PORT", 8501)), debug=True)
+    # Defer model loading until first request; avoid debug to prevent reloader issues
+    app.run(host='0.0.0.0', port=int(os.getenv("PORT", 8501)), debug=False)
