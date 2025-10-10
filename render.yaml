@@ -2,10 +2,13 @@ services:
   - type: web
     name: ai-drive-eye-detection
     env: docker
-    plan: free
+    plan: starter
     region: oregon
     autoDeploy: true
     healthCheckPath: /
+    autoscale:
+      minInstances: 1
+      maxInstances: 2
     envVars:
       - key: SECRET_KEY
         sync: false
@@ -17,6 +20,18 @@ services:
         value: "8501"
       - key: DATABASE_URL
         value: sqlite:////app/instance/patients.db
+      - key: FLASK_ENV
+        value: production
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: TF_NUM_INTRAOP_THREADS
+        value: "1"
+      - key: TF_NUM_INTEROP_THREADS
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
     disk:
       name: ai-drive-sqlite
       mountPath: /app/instance
