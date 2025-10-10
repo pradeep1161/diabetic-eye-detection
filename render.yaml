@@ -24,6 +24,10 @@ services:
         value: production
       - key: TF_CPP_MIN_LOG_LEVEL
         value: "2"
+      - key: CUDA_VISIBLE_DEVICES
+        value: "-1"
+      - key: TF_FORCE_GPU_ALLOW_GROWTH
+        value: "false"
       - key: OMP_NUM_THREADS
         value: "1"
       - key: TF_NUM_INTRAOP_THREADS
