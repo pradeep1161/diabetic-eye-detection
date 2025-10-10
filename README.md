@@ -1,75 +1,138 @@
-# 🩺 AI‑DRIVE: Diabetic Eye Detection System
+# 🩺 AI-DRIVE: Diabetic Eye Detection System
 
-AI-powered web app for early detection of diabetic eye diseases from Fundus and OCT images.
+A comprehensive AI-powered web application for detecting diabetic eye diseases using fundus and OCT image analysis.
 
 ## ✨ Features
 
-- **Multi‑modal imaging**: Fundus + OCT
-- **Diseases**: Cataract, Diabetic Retinopathy, Glaucoma, DME, Normal
-- **Accurate classifiers**: TensorFlow/Keras (transfer learning)
-- **Reports & records**: PDF reports, patient/user management
-- **Production‑ready**: Dockerized, responsive UI
+- **🔍 Multi-Modal Analysis**: Supports both Fundus and OCT image analysis
+- **🤖 AI-Powered Diagnosis**: Uses TensorFlow models for accurate disease detection
+- **📊 Medical Conditions Detected**:
+  - Cataract
+  - Diabetic Retinopathy
+  - Glaucoma
+  - Diabetic Macular Edema (DME)
+  - Normal eye conditions
+- **📄 PDF Reports**: Generate professional medical reports
+- **🧠 AI Medical Advice**: Google Gemini integration for medical recommendations
+- **👤 User Management**: Authentication and patient record management
+- **📱 Responsive Design**: Modern dark-themed UI with multi-language support
+- **🐳 Docker Ready**: Containerized deployment with Docker
+- **⚡ CI/CD**: GitHub Actions workflow for automated deployment
 
 ## 🚀 Quick Start
 
-Prerequisites: Python 3.11+ (Docker optional)
+### Prerequisites
+- Python 3.11+
+- Git LFS (for model files)
+- Docker (optional)
 
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/pradeep1161/diabetic-eye-detection.git
+   cd diabetic-eye-detection
+   ```
+
+2. **Set up environment**
+   ```bash
+   # Copy environment template
+   cp .env.example .env
+   
+   # Edit .env file with your configuration
+   # Add your GEMINI_API_KEY and other settings
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run the application**
+   ```bash
+   python app.py
+   ```
+
+5. **Access the application**
+   - Open your browser to `http://localhost:8501`
+   - Navigate to `/diagnosis` for the main application
+
+## 🐳 Docker Deployment
+
+### Using Docker Compose
 ```bash
-git clone <your_repo_url>
-cd <project_dir>
-pip install -r requirements.txt
-python app.py
+docker-compose up -d
 ```
 
-Access: http://localhost:8501
+### Using Docker directly
+```bash
+docker build -t ai-drive-diabetic-eye-detection .
+docker run -p 8501:8501 ai-drive-diabetic-eye-detection
+```
+
+## 📁 Project Structure
+
+```
+diabetic-eye-detection/
+├── app.py                 # Main Flask application
+├── requirements.txt       # Python dependencies
+├── Dockerfile            # Docker configuration
+├── docker-compose.yml    # Docker Compose setup
+├── .github/workflows/    # CI/CD workflows
+├── models/               # ML models (Git LFS)
+│   ├── fundus_model.h5   # Fundus analysis model
+│   └── oct_model.h5      # OCT analysis model
+├── templates/            # HTML templates
+├── static/               # CSS, JS, and static files
+├── assets/               # Sample images
+└── database/             # Database files
+```
 
 ## 🔧 Configuration
 
-Create `.env` if needed (examples):
+### Environment Variables
+Create a `.env` file with the following variables:
 
 ```env
-SECRET_KEY=your-secret
+SECRET_KEY=your-secret-key
+GEMINI_API_KEY=your-gemini-api-key
 DATABASE_URL=sqlite:///patients.db
 PORT=8501
+FLASK_ENV=development
 ```
 
-## 🧠 Model Overview (from Kaggle notebook)
+### Model Files
+- Model files are stored using Git LFS due to their large size (>100MB each)
+- Ensure Git LFS is installed: `git lfs install`
+- Models are automatically downloaded when cloning the repository
 
-- **Data & preprocessing**: directory-based image loading, 224×224 resizing, 1/255 scaling, augmentations.
-- **Backbone**: EfficientNetB0 (ImageNet), global average pooling, dropout, softmax head.
-- **Training**: Adam, categorical cross‑entropy, early stopping; optional fine‑tuning with lower LR.
-- **Export**: `.h5` and TFLite for deployment.
+## 🏥 Medical Disclaimer
 
-Minimal training snippet:
-```python
-from tensorflow.keras.applications import EfficientNetB0
-base = EfficientNetB0(include_top=False, weights='imagenet', input_shape=(224,224,3))
-base.trainable = False
-# … GAP -> Dropout -> Dense(num_classes, softmax)
-model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
-model.fit(train_gen, validation_data=val_gen, epochs=20)
-```
+**IMPORTANT**: This application is for research and educational purposes only. It is not intended to replace professional medical diagnosis, treatment, or advice. Always consult with qualified healthcare professionals for proper medical care.
 
-Full notebook: `https://www.kaggle.com/code/tallapallypradeep/ai-driven-system-for-early-diagnosis-and-preventio`
+## 🤝 Contributing
 
-## 📦 Docker (optional)
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-```bash
-docker compose up -d
-# or
-docker build -t ai-drive . && docker run -p 8501:8501 ai-drive
-```
+## 📄 License
 
-## 📁 Structure
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-```
-app.py, models/, templates/, static/, assets/, database/
-```
+## 🙏 Acknowledgments
 
-## ⚠️ Disclaimer
+- TensorFlow team for the ML framework
+- Google Gemini for AI medical advice
+- Flask community for the web framework
+- All contributors and testers
 
-For research/education only. Not a medical device. Consult professionals.
+## 📞 Support
 
-## 📫 Contact
+For support, email [tallapallypradeep116@gmail.com] or create an issue in this repository.
 
-Issues/PRs welcome. Email: tallapallypradeep116@gmail.com
+---
+
+**Made with ❤️ for better healthcare through AI**
