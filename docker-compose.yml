@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  aieyeapp:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL}
+      - SECRET_KEY=${SECRET_KEY}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title data-translate="login">Login - AI-DRIVE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+<body class="bg-gray-900 dark:bg-gray-900 text-gray-200 dark:text-gray-200 transition-colors duration-300">
+  <!-- Language Selector -->
+  <div class="fixed top-4 left-4 z-50">
+    <select id="language-selector" class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm shadow-lg">
+      <option value="en">🇺🇸 English</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="ja">🇯🇵 日本語</option>
+      <option value="ko">🇰🇷 한국어</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="bn">🇧🇩 বাংলা</option>
+      <option value="ur">🇵🇰 اردو</option>
+      <option value="ta">🇮🇳 தமிழ்</option>
+      <option value="te">🇮🇳 తెలుగు</option>
+      <option value="ml">🇮🇳 മലയാളം</option>
+      <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+      <option value="gu">🇮🇳 ગુજરાતી</option>
+      <option value="pa">🇮🇳 ਪੰਜਾਬੀ</option>
+      <option value="mr">🇮🇳 मराठी</option>
+    </select>
+  </div>
+
+  <!-- Theme Toggle -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="theme-toggle" class="bg-gray-200 dark:bg-gray-700 p-2 rounded-lg shadow-lg transition-colors hover:bg-gray-300 dark:hover:bg-gray-600">
+      <svg id="sun-icon" class="w-6 h-6 text-yellow-500 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+      </svg>
+      <svg id="moon-icon" class="w-6 h-6 text-gray-700 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="min-h-screen flex items-center justify-center">
+    <div class="bg-gray-800 dark:bg-gray-800 p-8 rounded max-w-md w-full">
+      <h2 class="text-2xl font-bold mb-4" data-translate="login">Login</h2>
+      {% if error %}<div class="bg-red-900 p-2 rounded mb-2" data-translate="invalid-credentials">{{ error }}</div>{% endif %}
+      <form method="post">
+        <input name="username" data-translate="username" placeholder="Username" class="w-full p-2 mb-3 rounded bg-gray-700 dark:bg-gray-700 text-white" />
+        <input name="password" type="password" data-translate="password" placeholder="Password" class="w-full p-2 mb-4 rounded bg-gray-700 dark:bg-gray-700 text-white" />
+        <button type="submit" class="w-full bg-cyan-600 p-2 rounded" data-translate="sign-in">Sign in</button>
+      </form>
+    </div>
+  </div>
+  
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+Flask
+tensorflow
+numpy
+Pillow
+opencv-python
+tf-keras-vis
+google-generativeai
+markdown
+Flask-SQLAlchemy
+Flask-Login
+plotly
+python-dotenv
+reportlab
+weasyprint
