@@ -143,12 +143,12 @@ kubernetes/
 *.backup
 
 # Model files will be handled by Git LFS
-# Keep models/ directory but track .h5 files with LFS
-models/*.h5
-models/*.pkl
-models/*.hdf5
-models/*.pb
-models/*.tflite
+# Git LFS will track these files, so we don't ignore them here
+# models/*.h5
+# models/*.pkl
+# models/*.hdf5
+# models/*.pb
+# models/*.tflite
 
 # Keep model directory structure
 !models/
